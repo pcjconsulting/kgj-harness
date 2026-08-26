@@ -1,0 +1,27 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "oilgas-bookkeeper"
+version = "0.1.0"
+description = "Agentic JIB and run-statement extraction and reconciliation harness"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "openai-agents>=0.2.0",
+  "pdf2image>=1.17.0",
+  "pydantic>=2.10.0",
+  "pypdf>=5.0.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0.0", "pytest-asyncio>=0.24.0"]
+
+[project.scripts]
+oilgas-bookkeeper = "oilgas_bookkeeper.cli:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
